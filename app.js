@@ -79,6 +79,7 @@ function trongCay(svg){
     const xong=li.map((_,i)=>!!L[`l${i+1}kt`]);li.forEach((l,i)=>l.classList.toggle('d',xong[i]));
     const n=xong.indexOf(false),a=$('#hoc-tiep');a.href=n<0?'hoc/ket-qua.html':`hoc/bai.html?b=${n+1}`;a.textContent=n<0?'Xem kết quả 12 buổi':`Vào buổi ${n+1}`};
   ve();addEventListener('pageshow',ve);addEventListener('storage',ve);
+  const nc=()=>{let L={};try{L=JSON.parse(kho.get('grasp-uom-tao-nang-cao')||'{}')}catch(e){}$$('#ds-nc li').forEach((l,i)=>l.classList.toggle('d',!!L[`l${i+1}kt`]))};nc();addEventListener('pageshow',nc);
   if(!location.protocol.startsWith('http'))return;
   const s=document.createElement('script');s.src=DON_VI.nguon+'ds.js';s.onload=()=>{if(typeof TEN!=='undefined'&&TEN.length===li.length)li.forEach((l,i)=>l.querySelector('span').textContent=TEN[i])};document.head.append(s);
 })();
