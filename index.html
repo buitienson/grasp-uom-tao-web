@@ -11,7 +11,7 @@
 window.datMau=function(k){var d=document.documentElement,m=k==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dem':'la'):k;d.dataset.palette=m;d.dataset.theme=(m==='dem'||m==='dat')?'dark':'light';d.dataset.chon=k};datMau(k)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1.2.1">
+<link rel="stylesheet" href="style.css?v=1.2.2">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Đến nội dung</a>
@@ -66,7 +66,7 @@ window.datMau=function(k){var d=document.documentElement,m=k==='auto'?(matchMedi
 </section>
 
 <section class="kh" id="khoa-co-ban" aria-labelledby="kh-h">
-  <div class="kh-d"><div><h2 id="kh-h">Khóa khởi nghiệp cơ bản</h2><p>12 buổi, mỗi buổi 20 phút, học trực tuyến miễn phí. Đây là khóa chung của công ty GRASP, đội nào cũng học được trước khi đăng ký ươm tạo.</p></div>
+  <div class="kh-d"><div><h2 id="kh-h">Khóa khởi nghiệp cơ bản</h2><p>12 buổi, mỗi buổi 20 phút, học trực tuyến miễn phí.</p></div>
     <div class="row"><a class="btn" id="hoc-tiep" href="hoc/bai.html?b=1">Vào buổi 1</a><a class="btn ghost" href="hoc/ket-qua.html">Nhận chứng chỉ</a></div></div>
   <ol id="ds-bai">
     <li><a href="hoc/bai.html?b=1"><i>1</i><span>Nhập môn khởi nghiệp</span></a></li>
@@ -86,18 +86,18 @@ window.datMau=function(k){var d=document.documentElement,m=k==='auto'?(matchMedi
 
 <section class="cg" aria-labelledby="cg-h">
   <figure><img src="img/06-chuyen-gia.webp" width="1536" height="1024" loading="lazy" alt="Chuyên gia cùng hai bạn trẻ xem mẫu bao bì giấy"></figure>
-  <div class="cg-t"><h2 id="cg-h">Chuyên gia đồng hành</h2><p>Một chuyên gia chịu trách nhiệm chính với đội từ đầu đến cuối. Buổi sau rà lại phiếu việc của buổi trước.</p>
+  <div class="cg-t"><h2 id="cg-h">Chuyên gia phụ trách</h2><p>Một chuyên gia chịu trách nhiệm chính với đội từ đầu đến cuối. Buổi sau rà lại phiếu việc của buổi trước.</p>
     <div class="phieu" id="phieu"><b>Phiếu việc sau buổi (ví dụ)</b><ul><li>Hỏi thêm 8 người mua ở chợ</li><li>Cân lại nguyên liệu cho một hộp</li><li>Sửa nắp hộp, thử với 3 người</li><li>Nhập phiếu vào bảng số liệu</li></ul></div></div>
 </section>
 
 <section class="cc" id="buoc-nao" aria-labelledby="cc-h">
-  <div class="cc-l"><h2 id="cc-h">Bước hiện tại của dự án</h2><p>Trả lời về những việc đội đã làm. Kết quả gồm bước ươm tạo và việc nên làm tiếp. Câu trả lời nằm trên máy của bạn.</p><svg id="cay2" viewBox="0 0 600 640" aria-hidden="true"></svg></div>
+  <div class="cc-l"><h2 id="cc-h">Bước hiện tại của dự án</h2><p>Trả lời vài câu để biết việc nên làm tiếp.</p><svg id="cay2" viewBox="0 0 600 640" aria-hidden="true"></svg></div>
   <div class="cc-r" id="hoi" aria-live="polite"><noscript>Công cụ này cần bật JavaScript.</noscript></div>
 </section>
 
 <section class="tr" id="truong" aria-labelledby="tr-h">
   <figure><img src="img/07-truong-hoc.webp" width="1536" height="1024" loading="lazy" alt="Học sinh cấp 2 nhiều dân tộc làm mẫu bằng bìa và gỗ trong lớp học"></figure>
-  <div class="tr-t"><h2 id="tr-h">Chương trình cho trường và địa phương</h2><p>Trung tâm cùng đơn vị chọn đội, lập lịch và tổ chức theo quy trình năm bước.</p>
+  <div class="tr-t"><h2 id="tr-h">Chương trình cho trường và địa phương</h2>
     <div class="hai"><div><h3>Trung tâm làm</h3><ul><li>Đánh giá hồ sơ các đội</li><li>Bố trí chuyên gia, tập huấn</li><li>Tổ chức ngày trình bày</li><li>Báo cáo tại từng điểm kiểm soát</li></ul></div>
     <div><h3>Đơn vị làm</h3><ul><li>Chốt danh sách đội</li><li>Cử giáo viên hướng dẫn</li><li>Bố trí phòng học, thiết bị</li><li>Lấy ý kiến đồng ý của cha mẹ học sinh</li></ul></div></div>
     <a class="btn" href="#dang-ky" data-loai="truong">Trao đổi về chương trình</a></div>
@@ -112,16 +112,16 @@ window.datMau=function(k){var d=document.documentElement,m=k==='auto'?(matchMedi
     <label><span id="l-mo">Sản phẩm là gì, ai dùng</span><textarea id="mo" rows="3"></textarea></label>
     <label><span>Số điện thoại hoặc email để trả lời</span><input type="text" id="lien" autocomplete="off"></label>
     <div class="row"><button class="btn" type="submit">Soạn thư đăng ký</button><button class="btn ghost" type="button" id="chep">Sao chép nội dung</button></div>
-    <p class="bao" id="bao" role="status">Nút soạn thư mở ứng dụng email trên máy của bạn. Bạn xem lại rồi bấm gửi.</p>
+    <p class="bao" id="bao" role="status"></p>
   </form>
 </section>
 </main>
 
-<footer><p><b>Trung tâm Ươm tạo và Khởi nghiệp sáng tạo GRASP</b><br>Công ty Cổ phần Dịch vụ Giáo dục, Khoa học, Công nghệ và Đổi mới sáng tạo GRASP</p><span id="ver">v1.2.1</span></footer>
+<footer><p><b>Trung tâm Ươm tạo và Khởi nghiệp sáng tạo GRASP</b><br>Công ty Cổ phần Dịch vụ Giáo dục, Khoa học, Công nghệ và Đổi mới sáng tạo GRASP</p><span id="ver">v1.2.2</span></footer>
 
 <div class="mau"><button type="button" id="mau-b" aria-expanded="false" aria-controls="mau-h" aria-label="Giao diện, chọn bộ màu" title="Giao diện">🎨</button><div id="mau-h" hidden role="group" aria-label="Bộ màu"></div></div>
-<script>window.APP_VERSION='1.2.1'</script>
+<script>window.APP_VERSION='1.2.2'</script>
 <script src="hoc/don-vi.js"></script>
-<script src="app.js?v=1.2.1"></script>
+<script src="app.js?v=1.2.2"></script>
 </body>
 </html>

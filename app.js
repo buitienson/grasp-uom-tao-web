@@ -117,7 +117,7 @@ function ketQua(){
   if(!v.length)v.push([5,'Lập kế hoạch bán hàng: mục tiêu bán, người phụ trách, chi phí.'],[5,'Bán thử ở một nơi cố định, ghi số lượng và khách quay lại từng tuần.'],[5,'Hẹn chuyên gia rà lại số liệu mỗi tháng.']);
   return{b,viec:v.slice(0,3).map(x=>x[1])};
 }
-const CONG={1:'Điểm kiểm soát 1 xét thành viên, người hướng dẫn và kế hoạch ươm.',2:'Điểm kiểm soát 2 đang ở phía trước: mẫu dùng được, phiếu khảo sát, người dùng thử.',3:'Điểm kiểm soát 2 xét mẫu dùng được, kết quả khảo sát, dùng thử và phiếu gốc.',4:'Điểm kiểm soát 3 xét hồ sơ, chứng từ và phần trình bày của từng người.',5:'Đội đã có đủ các phần mà ba điểm kiểm soát xét. Chuyên gia sẽ đối chiếu với hồ sơ thật.'};
+const CONG={1:'Điểm kiểm soát 1 xét thành viên, người hướng dẫn và kế hoạch ươm.',2:'Điểm kiểm soát 2 xét mẫu dùng được, phiếu khảo sát và người dùng thử.',3:'Điểm kiểm soát 2 xét mẫu dùng được, kết quả khảo sát, dùng thử và phiếu gốc.',4:'Điểm kiểm soát 3 xét hồ sơ, chứng từ và phần trình bày của từng người.',5:'Đội đã có mẫu, số liệu và bài trình bày. Chuyên gia đối chiếu lại với hồ sơ.'};
 const cay2=trongCay($('#cay2'));let c2=.05,cd=0;
 const den=p=>{cd=p;if(CALM){c2=p;cay2(p);return}const f=()=>{c2+=(cd-c2)*.07;if(Math.abs(cd-c2)<.01)c2=cd;cay2(c2);if(c2!==cd&&p===cd)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function ve(lay){
@@ -145,7 +145,7 @@ function chonLoai(v){$(`input[name=loai][value=${v}]`).checked=true;nhan()}
 $$('input[name=loai]').forEach(i=>i.addEventListener('change',nhan));
 $$('[data-loai]').forEach(a=>a.addEventListener('click',()=>chonLoai(a.dataset.loai)));
 const thu=()=>`${$('#l-ten').textContent}: ${$('#ten').value.trim()}\n${$('#l-mo').textContent}: ${$('#mo').value.trim()}\nLiên hệ: ${$('#lien').value.trim()}`;
-const du=()=>{for(const i of ['#ten','#lien'])if(!$(i).value.trim()){$('#bao').textContent=i==='#ten'?'Bạn điền thêm tên để trung tâm biết đội hoặc đơn vị nào.':'Bạn điền thêm số điện thoại hoặc email để nhận trả lời.';$(i).focus();return false}return true};
+const du=()=>{for(const i of ['#ten','#lien'])if(!$(i).value.trim()){$('#bao').textContent=i==='#ten'?'Bạn chưa điền tên.':'Bạn chưa điền số điện thoại hoặc email.';$(i).focus();return false}return true};
 $('#form').addEventListener('submit',e=>{e.preventDefault();if(!du())return;const s=loai()==='truong'?'Mở chương trình ươm tạo':'Đăng ký ươm tạo';location.href=`mailto:contact@grasp.edu.vn?subject=${encodeURIComponent(s+' - '+$('#ten').value.trim())}&body=${encodeURIComponent(thu())}`;$('#bao').textContent='Thư đã soạn trong ứng dụng email. Nếu không thấy, bấm Sao chép nội dung và gửi tới contact@grasp.edu.vn.'});
 $('#chep').addEventListener('click',async()=>{if(!du())return;try{await navigator.clipboard.writeText(thu());$('#bao').textContent='Đã sao chép. Bạn dán vào thư gửi contact@grasp.edu.vn.'}catch(e){$('#bao').textContent='Máy không cho sao chép. Bạn gọi 0912 939 922 hoặc viết thư tới contact@grasp.edu.vn.'}});
 ve(false);
