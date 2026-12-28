@@ -5,5 +5,5 @@ window.DON_VI={
   nguon:'https://buitienson.github.io/grasp-khoi-nghiep-web/hoc/',
   ten:'Trung tâm Ươm tạo và Khởi nghiệp sáng tạo GRASP',
   email:'contact@grasp.edu.vn',
-  capChungChi:''
+  capChungChi:'Trung tâm Ươm tạo và Khởi nghiệp sáng tạo GRASP'
 };
