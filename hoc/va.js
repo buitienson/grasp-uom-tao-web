@@ -1,6 +1,6 @@
 // Chạy sau mã gốc: thay tên trung tâm ở bài 12 và hồ sơ kết quả. Không sửa nội dung bài.
 (()=>{
-const o=DON_VI,TEN_CU=/Trung tâm công nghiệp văn ho[áà] và Giáo dục sáng tạo GRASP/gi;
+const noi=document.currentScript.src,o=DON_VI,TEN_CU=/Trung tâm công nghiệp văn ho[áà] và Giáo dục sáng tạo GRASP/gi;
 if(typeof window.dung==='function'&&typeof window.hien==='function'){
   const dung0=window.dung,hien0=window.hien;
   window.dung=()=>{
@@ -14,7 +14,20 @@ if(typeof window.dung==='function'&&typeof window.hien==='function'){
   };
   // Nút Tiếng giữ lựa chọn của người học, câu tắt tiếng không ghi đè lên nút
   const nut=document.getElementById('bTieng'),tat=()=>nut.getAttribute('aria-pressed')==='false';
-  const tiengDung=()=>{const K=D[c].k;au.muted=tat()||!!D[c].f&&K.buoc.some((b,i)=>b.cam&&t>=K.moc[i]-.3&&t<(K.moc[i+1]??1e9)-.3)};
+  // Câu đơn vị cấp có tiếng đọc riêng, chạy theo mốc của tiếng gốc; trình duyệt chặn thì câu đó im, chữ vẫn hiện
+  const le=new Audio(new URL('tieng/cap-chung-chi.mp3',noi).href);le.preload='auto';let mo=false;
+  const tiengDung=()=>{
+    const K=D[c].k,i=D[c].f?K.buoc.findIndex((b,i)=>b.cam&&t>=K.moc[i]-.3&&t<(K.moc[i+1]??1e9)-.3):-1;
+    au.muted=tat()||i>=0;
+    const x=i<0?-1:t-K.moc[i];
+    if(x<0||x>=(le.duration||9)-.05||au.paused||tat()){le.pause();return}
+    le.playbackRate=au.playbackRate;if(Math.abs(le.currentTime-x)>.35)le.currentTime=x;
+    if(le.paused)le.play().catch(()=>{});
+  };
+  au.addEventListener('pause',()=>le.pause());
+  // Điện thoại chỉ cho phát tiếng thứ hai sau khi người học đã chạm một lần
+  document.addEventListener('click',()=>{if(mo)return;mo=true;le.muted=true;le.play().then(()=>{le.pause();le.currentTime=0}).catch(()=>{mo=false}).finally(()=>le.muted=false)},true);
+  window.tiengCap=le;
   document.addEventListener('click',e=>{if(!nut.contains(e.target))return;e.stopImmediatePropagation();nut.setAttribute('aria-pressed',tat());tiengDung()},true);
   // Câu có tên đơn vị cấp mà chưa chốt: nhảy qua cả lời lẫn tiếng
   window.hien=()=>{

@@ -40,7 +40,7 @@ function trongCay(svg){
     dat(g=>{for(let k=0;k<5;k++)el('ellipse',{cx:0,cy:-14,rx:9.5,ry:14,class:'g-canh',transform:`rotate(${k*72})`},g);el('circle',{r:7,class:'g-nhuy'},g)},ra+.15,.3,4.15+i*.08);
     dat(g=>{const l=el('g',{class:'lac',style:`animation-delay:${-i}s`},g);el('circle',{cy:16,r:22,class:'g-qua'},l);el('ellipse',{cx:-7,cy:8,rx:5,ry:8,fill:'#fff',opacity:.4,transform:'rotate(30 -7 8)'},l);el('path',{d:LA,class:'la',transform:'scale(.34) rotate(-20)'},l)},4.2+i*.1,.45)});
   [[190,1],[430,-1]].forEach(([x,s],i)=>{const w=el('g',{transform:`translate(${x} 524)`},svg),g=el('g',{},w);el('path',{d:'M0 0V-34',class:'than',style:'stroke-width:5'},g);el('path',{d:LA,class:'la b',transform:'translate(0 -30) scale(.45)'},g);el('path',{d:LA,class:'la',transform:'translate(0 -30) scale(-.45 .45)'},g);phan.push([g,4.4+i*.2,.4])});
-  const vong=[[1,.2],[3,.72],[4,.95]].map(([p,t],i)=>{const a=than.getPointAtLength(t*L),g=el('g',{},svg);el('line',{x1:a.x+4,y1:a.y,x2:352,y2:a.y,class:'g-day'},g);el('circle',{cx:378,cy:a.y,r:21,class:'g-vong'},g);el('text',{x:378,y:a.y+8,class:'g-so'},g).textContent=i+1;return[g,p]});
+  const vong=[].map(([p,t],i)=>{const a=than.getPointAtLength(t*L),g=el('g',{},svg);el('line',{x1:a.x+4,y1:a.y,x2:352,y2:a.y,class:'g-day'},g);el('circle',{cx:378,cy:a.y,r:21,class:'g-vong'},g);el('text',{x:378,y:a.y+8,class:'g-so'},g).textContent=i+1;return[g,p]});
   return function(p){
     than.style.strokeDashoffset=L*(1-cao(p));than.style.visibility=cao(p)?'':'hidden';
     re.forEach((r,i)=>r.setAttribute('stroke-dashoffset',1-kep(p*1.5-.35-i*.12)));
@@ -73,12 +73,6 @@ function trongCay(svg){
   el('path',{d:'M0 250h750v22q0 14-14 14H14q-14 0-14-14z',class:'g-chau'},s);
 })();
 
-/* Phiếu việc: đánh dấu lần lượt khi đang hiện trên màn */
-(function(){
-  const li=$$('#phieu li');if(CALM){li.slice(0,3).forEach(l=>l.classList.add('x'));return}
-  let t,i=0;new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting)t=setInterval(()=>{if(i<li.length)li[i].classList.add('x');if(++i>li.length+2){i=0;li.forEach(l=>l.classList.remove('x'))}},1100)},{threshold:.4}).observe($('#phieu'));
-})();
-
 /* Khóa cơ bản: đánh dấu buổi đã học, tên buổi theo nguồn bài chung */
 (function(){
   const li=$$('#ds-bai li'),ve=()=>{let L={};try{L=JSON.parse(kho.get('grasp-hoc')||'{}')}catch(e){}
@@ -90,9 +84,9 @@ function trongCay(svg){
 })();
 
 /* Công cụ xác định bước */
-const BUOC=['Chọn đội','Làm sản phẩm thử','Thử với người dùng','Ngày trình bày','Theo dõi sau chương trình'];
+const BUOC=['Đánh giá đầu vào','Đào tạo, làm sản phẩm mẫu','Thử với người dùng','Trình diễn','Sau chương trình'];
 const HOI=[
-  ['sp','Dự án hiện có gì?',['Ý tưởng, chưa viết ra giấy','Bản mô tả ý tưởng','Sản phẩm thử dùng được','Sản phẩm đã bán hoặc đã có người dùng đều']],
+  ['sp','Dự án hiện có gì?',['Ý tưởng, chưa viết ra giấy','Bản mô tả ý tưởng','Sản phẩm mẫu dùng được','Sản phẩm đã bán hoặc đã có người dùng đều']],
   ['doi','Ai đang làm dự án?',['Một mình','Từ hai người, chưa chia việc','Từ hai người, mỗi người có phần việc']],
   ['hoi','Đội đã khảo sát người có thể mua hoặc dùng chưa?',['Chưa hỏi ai','Đã hỏi vài người','Đã khảo sát đủ theo kế hoạch']],
   ['thu','Đã có người ngoài đội dùng thử chưa?',['Chưa có','Vài người đã thử','Đủ số người theo kế hoạch']],
@@ -104,27 +98,26 @@ const ds=()=>HOI.filter(h=>h[0]!=='thu'||!(tl.sp<2));
 function ketQua(){
   const a={...tl};if(a.sp<2)a.thu=0;
   const v=[];
-  if(a.sp===0)v.push([1,'Viết một trang: ai gặp vấn đề gì, sản phẩm giải quyết ra sao, đội cần những gì.']);
-  if(a.doi===0)v.push([1,'Tìm ít nhất một người cùng làm, có kỹ năng đội đang thiếu.']);
-  if(a.doi===1)v.push([1,'Ghi phần việc của từng người, kèm ngày xong.']);
-  if(a.sp<2)v.push([2,'Làm một mẫu nhỏ chỉ có chức năng chính, dùng được trong tay người khác.']);
-  if(a.hoi<2)v.push([3,a.hoi?'Khảo sát tiếp nhóm sẽ mua hoặc dùng cho đủ số phiếu trong kế hoạch.':'Hỏi 5 người đang gặp vấn đề, ghi nguyên lời họ, rồi làm phiếu khảo sát.']);
-  if(a.sp>=2&&a.thu<2)v.push([3,'Mời thêm người ngoài đội dùng thử, ghi chỗ họ vướng và sửa mẫu.']);
-  if(a.so<2)v.push([3,'Giữ phiếu gốc và nhập kết quả vào một bảng số liệu chung.']);
-  if(a.hs===0)v.push([4,'Tính giá thành một sản phẩm: nguyên liệu, công, bao bì, vận chuyển.']);
-  if(a.hs<2)v.push([4,'Soạn bài trình bày, tập trước người ngoài đội và ghi lại câu hỏi của họ.']);
+  if(a.sp===0)v.push([1,'Viết ý tưởng ra một trang, nêu rõ ai đang gặp vấn đề và sản phẩm giải quyết bằng cách nào.']);
+  if(a.doi===0)v.push([1,'Rủ thêm người cùng làm, nhất là người có kỹ năng bạn còn thiếu.']);
+  if(a.doi===1)v.push([1,'Chia việc cho từng người và ghi hạn hoàn thành.']);
+  if(a.sp<2)v.push([2,'Làm sản phẩm mẫu chỉ gồm chức năng chính để người khác dùng thử được.']);
+  if(a.hoi<2)v.push([3,a.hoi?'Khảo sát thêm cho đủ số phiếu trong kế hoạch.':'Phỏng vấn vài người đang gặp vấn đề trước khi soạn phiếu khảo sát.']);
+  if(a.sp>=2&&a.thu<2)v.push([3,'Mời thêm người ngoài đội dùng thử và ghi lại chỗ họ gặp khó.']);
+  if(a.so<2)v.push([3,'Nhập phiếu vào bảng số liệu, giữ lại bản gốc.']);
+  if(a.hs===0)v.push([4,'Tính giá thành một sản phẩm, kể cả công làm và vận chuyển.']);
+  if(a.hs<2)v.push([4,'Soạn bài trình bày rồi tập trước người ngoài đội.']);
   let b;if(a.sp===0||a.doi===0)b=1;else if(a.sp===1)b=2;else if(a.hoi<2||a.thu<2||a.so<2)b=3;else if(a.hs<2)b=4;else b=5;
-  if(!v.length)v.push([5,'Lập kế hoạch bán hàng: mục tiêu bán, người phụ trách, chi phí.'],[5,'Bán thử ở một nơi cố định, ghi số lượng và khách quay lại từng tuần.'],[5,'Hẹn chuyên gia rà lại số liệu mỗi tháng.']);
+  if(!v.length)v.push([5,'Lập kế hoạch bán hàng cho những tháng tới.'],[5,'Bán thử ở một nơi cố định và ghi số lượng bán từng tuần.'],[5,'Hẹn chuyên gia xem số liệu bán thử hằng tháng.']);
   return{b,viec:v.slice(0,3).map(x=>x[1])};
 }
-const CONG={1:'Điểm kiểm soát 1 xét thành viên, người hướng dẫn và kế hoạch ươm.',2:'Điểm kiểm soát 2 xét mẫu dùng được, phiếu khảo sát và người dùng thử.',3:'Điểm kiểm soát 2 xét mẫu dùng được, kết quả khảo sát, dùng thử và phiếu gốc.',4:'Điểm kiểm soát 3 xét hồ sơ, chứng từ và phần trình bày của từng người.',5:'Đội đã có mẫu, số liệu và bài trình bày. Chuyên gia đối chiếu lại với hồ sơ.'};
 const cay2=trongCay($('#cay2'));let c2=.05,cd=0;
 const den=p=>{cd=p;if(CALM){c2=p;cay2(p);return}const f=()=>{c2+=(cd-c2)*.07;if(Math.abs(cd-c2)<.01)c2=cd;cay2(c2);if(c2!==cd&&p===cd)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function ve(lay){
   const o=$('#hoi'),q=ds();kho.set('uom-tra-loi',JSON.stringify({tl,cau,xong}));
   if(xong&&q.every(h=>h[0]in tl)){
     const k=ketQua();
-    o.innerHTML=`<div class="kq vao"><p class="cau">Bước ${k.b} trong 5</p><h3 tabindex="-1">${BUOC[k.b-1]}</h3><p>${CONG[k.b]}</p><h4>Việc nên làm tiếp</h4><ol>${k.viec.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><div class="row"><a class="btn" href="#dang-ky" id="gui">Đăng ký với kết quả này</a><button type="button" class="btn ghost" id="lai">Làm lại</button></div></div>`;
+    o.innerHTML=`<div class="kq vao"><p class="cau">Bước ${k.b} trong 5</p><h3 tabindex="-1">${BUOC[k.b-1]}</h3><h4>Việc nên làm tiếp</h4><ol>${k.viec.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><div class="row"><a class="btn" href="#dang-ky" id="gui">Đăng ký ươm tạo</a><button type="button" class="btn ghost" id="lai">Làm lại</button></div></div>`;
     $('#lai').addEventListener('click',()=>{tl={};cau=0;xong=false;ve(true)});
     $('#gui').addEventListener('click',()=>{chonLoai('doi');const m=$('#mo'),t=`Dự án đang ở bước ${k.b}: ${BUOC[k.b-1]}.`;m.value=m.value.replace(/\n?Dự án đang ở bước \d: [^\n]*\./,'');m.value=(m.value?m.value+'\n':'')+t});
     den(k.b-.02+(k.b===5?.02:-.25));
@@ -140,19 +133,19 @@ function ve(lay){
 
 /* Đăng ký: soạn thư trên máy người xem */
 const loai=()=>$('input[name=loai]:checked').value;
-function nhan(){const t=loai()==='truong';$('#l-ten').textContent=t?'Tên trường hoặc đơn vị':'Tên đội hoặc tên dự án';$('#l-mo').textContent=t?'Số đội dự kiến và thời gian mong muốn':'Sản phẩm là gì, ai dùng'}
+function nhan(){const t=loai()==='truong';$('#l-ten').textContent=t?'Tên trường hoặc đơn vị':'Tên đội hoặc tên dự án';$('#l-mo').textContent=t?'Số đội dự kiến và thời gian mong muốn':'Giới thiệu sản phẩm'}
 function chonLoai(v){$(`input[name=loai][value=${v}]`).checked=true;nhan()}
 $$('input[name=loai]').forEach(i=>i.addEventListener('change',nhan));
 $$('[data-loai]').forEach(a=>a.addEventListener('click',()=>chonLoai(a.dataset.loai)));
 const thu=()=>`${$('#l-ten').textContent}: ${$('#ten').value.trim()}\n${$('#l-mo').textContent}: ${$('#mo').value.trim()}\nLiên hệ: ${$('#lien').value.trim()}`;
 const du=()=>{for(const i of ['#ten','#lien'])if(!$(i).value.trim()){$('#bao').textContent=i==='#ten'?'Bạn chưa điền tên.':'Bạn chưa điền số điện thoại hoặc email.';$(i).focus();return false}return true};
-$('#form').addEventListener('submit',e=>{e.preventDefault();if(!du())return;const s=loai()==='truong'?'Mở chương trình ươm tạo':'Đăng ký ươm tạo';location.href=`mailto:contact@grasp.edu.vn?subject=${encodeURIComponent(s+' - '+$('#ten').value.trim())}&body=${encodeURIComponent(thu())}`;$('#bao').textContent='Thư đã soạn trong ứng dụng email. Nếu không thấy, bấm Sao chép nội dung và gửi tới contact@grasp.edu.vn.'});
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(!du())return;const s=loai()==='truong'?'Mở chương trình ươm tạo':'Đăng ký ươm tạo';location.href=`mailto:contact@grasp.edu.vn?subject=${encodeURIComponent(s+' - '+$('#ten').value.trim())}&body=${encodeURIComponent(thu())}`;$('#bao').textContent='Nếu ứng dụng email không mở, bạn sao chép nội dung và gửi tới contact@grasp.edu.vn.'});
 $('#chep').addEventListener('click',async()=>{if(!du())return;try{await navigator.clipboard.writeText(thu());$('#bao').textContent='Đã sao chép. Bạn dán vào thư gửi contact@grasp.edu.vn.'}catch(e){$('#bao').textContent='Máy không cho sao chép. Bạn gọi 0912 939 922 hoặc viết thư tới contact@grasp.edu.vn.'}});
 ve(false);
 
 /* Bộ màu */
 (function(){
-  const h=$('#mau-h'),b=$('#mau-b'),M=[['auto','Theo máy','linear-gradient(90deg,#f3f9f0 50%,#0c211b 50%)'],['la','Lá non','#0a7350'],['nang','Nắng sớm','#ffc23d'],['dem','Vườn đêm','#0c211b'],['dat','Đất ấm','#6d4a34']];
+  const h=$('#mau-h'),b=$('#mau-b'),M=[['auto','Theo máy','linear-gradient(90deg,#f3f9f0 50%,#0c211b 50%)'],['la','Xanh lá','#0a7350'],['nang','Vàng','#ffc23d'],['dem','Tối','#0c211b'],['dat','Nâu','#6d4a34']];
   h.innerHTML=M.map(m=>`<button type="button" data-m="${m[0]}"><i style="background:${m[2]}"></i>${m[1]}</button>`).join('');
   const to=()=>h.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===document.documentElement.dataset.chon));
   const mo=v=>{h.hidden=!v;b.setAttribute('aria-expanded',v)};to();
