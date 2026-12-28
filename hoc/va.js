@@ -1,6 +1,8 @@
 // Chạy sau mã gốc: thay tên trung tâm ở bài 12 và hồ sơ kết quả. Không sửa nội dung bài.
-(()=>{
-const noi=document.currentScript.src,o=DON_VI,TEN_CU=/Trung tâm công nghiệp văn ho[áà] và Giáo dục sáng tạo GRASP/gi;
+// nap.js nạp tệp này trước, rồi gọi vaTen() ngay khi tệp cuối của mã gốc vừa chạy, trước khi bài kịp dựng
+const noiVa=document.currentScript.src;
+window.vaTen=()=>{
+const noi=noiVa,o=DON_VI,TEN_CU=/Trung tâm công nghiệp văn ho[áà] và Giáo dục sáng tạo GRASP/gi;
 if(typeof window.dung==='function'&&typeof window.hien==='function'){
   const dung0=window.dung,hien0=window.hien;
   window.dung=()=>{
@@ -43,4 +45,4 @@ if(typeof window.lapIn==='function'){
   window.lapIn=()=>{lap0();sua()};addEventListener('beforeprint',sua);
   document.getElementById('bThu').onclick=()=>{const x=thu();location.href=`mailto:${o.email}?subject=${encodeURIComponent(x.s)}&body=${encodeURIComponent(x.b.replace(/\n/g,'\r\n'))}`;bao('Nếu ứng dụng thư không mở, bấm Chép nội dung rồi dán vào thư mới.')};
 }
-})();
+};

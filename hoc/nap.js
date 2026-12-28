@@ -1,4 +1,4 @@
-// Dựng trang bài học từ nguồn chung: lấy khung HTML, giữ địa chỉ của web này, chạy mã gốc rồi mã thay tên (va.js).
+// Dựng trang bài học từ nguồn chung: lấy khung HTML, giữ địa chỉ của web này, chạy mã gốc cùng mã thay tên (va.js).
 (async()=>{
 const goc=document.baseURI,o=DON_VI,tep=document.documentElement.dataset.tep,day=t=>new URL(t,goc).href;
 const bao=document.getElementById('cho');
@@ -22,7 +22,9 @@ try{
   document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+o.email;a.textContent=o.email});
   // Ảnh vẽ vào khung 3D phải xin quyền dùng chéo miền, nếu không trình duyệt chặn
   const I0=window.Image;window.Image=function(...a){const i=new I0(...a);i.crossOrigin='anonymous';return i};window.Image.prototype=I0.prototype;
-  for(const s of [...ma,day('va.js?v=1.3.0')]){const e=document.createElement('script');e.crossOrigin='anonymous';e.src=s;e.async=false;document.body.append(e)}
+  const them=(s,xong,hong)=>{const e=document.createElement('script');e.crossOrigin='anonymous';e.src=s;e.async=false;e.onload=xong;e.onerror=hong;document.body.append(e)};
+  await new Promise((k,h)=>them(day('va.js?v=1.3.1'),k,h));
+  ma.forEach((s,i)=>them(s,i===ma.length-1?()=>vaTen():null,null));
 }catch(e){
   if(bao)bao.innerHTML='Chưa tải được bài học. Bạn kiểm tra mạng rồi <a href="">tải lại trang</a>.';
 }})();
